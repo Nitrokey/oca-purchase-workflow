@@ -1,6 +1,8 @@
 # Copyright 2024 Camptocamp SA
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 
+import json
+
 from odoo import models
 
 
@@ -13,11 +15,11 @@ class AccountMove(models.Model):
         for move in self:
             # Link advance payments without move_id to the new bill.
             purchase_order = move.line_ids.purchase_order_id
-            move.matched_payment_ids = purchase_order.account_payment_ids.filtered(
+            purchase_order.account_payment_ids.filtered(
                 lambda p: not p.outstanding_account_id
                 and not p.move_id
                 and not p.invoice_ids
-            )
+            ).write({"move_id": move.id})
         if bool(
             self.env["ir.config_parameter"]
             .sudo()
@@ -25,14 +27,12 @@ class AccountMove(models.Model):
         ):
             for move in self:
                 purchase_order = move.line_ids.purchase_order_id
-                if (
-                    purchase_order
-                    and move.invoice_outstanding_credits_debits_widget is not False
-                ):
+                if purchase_order and move.invoice_outstanding_credits_debits_widget:
+                    invoice_outstanding_credits_debits_widget = (
+                        json.loads(move.invoice_outstanding_credits_debits_widget) or {}
+                    )
                     json_invoice_outstanding_data = (
-                        move.invoice_outstanding_credits_debits_widget.get(
-                            "content", []
-                        )
+                        invoice_outstanding_credits_debits_widget.get("content", [])
                     )
                     for data in json_invoice_outstanding_data:
                         if (

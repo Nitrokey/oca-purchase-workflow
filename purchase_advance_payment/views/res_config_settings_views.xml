@@ -11,23 +11,33 @@
         />
         <field name="arch" type="xml">
             <xpath
-                expr="//block[@name='invoicing_settings_container']"
+                expr="//div[@name='invoicing_settings_container']"
                 position="inside"
             >
-                <setting
+                <div
                     id="purchase_advance_payment_auto_post_advance_payments"
+                    class="col-12 col-lg-6 o_setting_box"
                     title="If enabled, advance payments created from POs are automatically posted."
                     help="If enabled, advance payments created from POs are automatically posted."
                 >
-                    <field name="auto_post_purchase_advance_payments" />
-                </setting>
-                <setting
+                    <div class="o_setting_left_pane"/>
+                    <div class="o_setting_right_pane">
+                        <label for="auto_post_purchase_advance_payments" />
+                        <field name="auto_post_purchase_advance_payments" />
+                    </div>
+                </div>
+                <div
                     id="purchase_advance_payment_auto_reconcile_advance_payments"
+                    class="col-12 col-lg-6 o_setting_box"
                     title="Automatically reconcile payments upon bill confirmation."
                     help="If enabled, advance payments created from POs are automatically reconciled upon bill confirmation."
                 >
-                    <field name="auto_reconcile_purchase_advance_payments" />
-                </setting>
+                    <div class="o_setting_left_pane"/>
+                    <div class="o_setting_right_pane">
+                        <label for="auto_reconcile_purchase_advance_payments" />
+                        <field name="auto_reconcile_purchase_advance_payments" />
+                    </div>
+                </div>
             </xpath>
         </field>
     </record>

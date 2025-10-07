@@ -87,7 +87,12 @@ class TestPurchaseAdvancePayment(common.TransactionCase):
         if not cls.currency_euro.active:
             cls.currency_euro.active = True
             cls.active_euro = True
-        cls.currency_usd = cls.env["res.currency"].search([("name", "=", "USD")])
+        cls.currency_usd = (
+            cls.env["res.currency"]
+            .with_context(active_test=False)
+            .search([("name", "=", "USD")])
+        )
+        cls.currency_usd.active = True
         cls.currency_rate = cls.env["res.currency.rate"].create(
             {
                 "rate": 1.20,
